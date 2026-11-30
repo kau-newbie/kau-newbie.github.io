@@ -666,3 +666,21 @@ body, input, textarea, button {
 .highlight .n { color: #e06c75; }                /* 변수 이름 */
 .highlight .c { color: #7f848e; font-style: italic; } /* 주석 */
 .highlight .m { color: #d19a66; }                /* 숫자 */
+/* 페이지 번호 (1, 2, 3 ...) */
+.bottompagination span.navigation .page-numbers {
+    display: inline-block;
+    margin: 0 8px;
+}
+.bottompagination span.navigation a.page-link-num,
+.bottompagination span.navigation span.page-link-num {
+    min-width: 34px;
+    margin: 0 2px;
+    padding: 5px 8px;
+    border-radius: 3px;
+    display: inline-block;
+}
+.bottompagination span.navigation span.page-link-num.current {
+    background: #333;
+    color: #fff;
+    font-weight: 700;
+}

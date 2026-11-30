@@ -6,7 +6,7 @@ permalink: "/:title/"
 logo: 'assets/images/공통/로고/logo.png'
 favicon: 'assets/images/공통/로고/favicon.ico'
 author: kau-newbie
-paginate: 30
+paginate: 8
 disqus: 'demowebsite'
 locale: ko_kr
 lang: kr
