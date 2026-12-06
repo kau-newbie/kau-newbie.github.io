@@ -15,7 +15,15 @@ background: '/img/bg-index.jpg'
       <a href="{{site.baseurl}}/about" class="btn btn-dark text-white px-5 btn-lg">About me</a>
     </div>
     <div class="col-md-6 text-right pl-0 pl-lg-4">
-      <img class="intro" height="500" src="{{site.baseurl}}/assets/images/공통/사이트/intro.svg">      
+      <!-- 책 탑: 처음엔 Python이 떨어지고, 스크롤을 내리면 나머지가 차례로 쌓인다. 새로고침 전까지 다시 실행되지 않는다. -->
+      <div class="book-tower" aria-hidden="true">
+        <div class="book book-python"><span class="book-label">Python</span></div>
+        <div class="book book-verilog"><span class="book-label">Verilog</span></div>
+        <div class="book book-java"><span class="book-label">JAVA</span></div>
+        <div class="book book-kotlin"><span class="book-label">Kotlin</span></div>
+        <div class="book book-c"><span class="book-label">C</span></div>
+      </div>
+      <script>document.querySelector('.book-tower').classList.add('is-armed');</script>
     </div>
   </div>
 </div>

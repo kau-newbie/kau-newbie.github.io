@@ -178,3 +178,86 @@ body {}
 .card .metafooter {
     margin-top: auto;
 }
+
+/* 사이드바: 카테고리·광고 박스 전체를 흰색 카드로 */
+.sidebar-section {
+    background: #fff;
+    border-radius: 4px;
+}
+
+/* 홈 히어로: 책 탑 애니메이션 */
+.book-tower {
+    height: 420px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 8px;
+}
+.book {
+    --w: 260px; --h: 54px; --x: 0px; --r: 0deg;
+    --cover: #444; --ink: #fff; --band: rgba(255,255,255,.35);
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    margin-top: -4px;
+    box-sizing: border-box;
+    background: var(--cover);
+    border: 4px solid #201000;
+    border-radius: 6px 12px 12px 6px;
+    transform: translateX(var(--x)) rotate(var(--r));
+    transform-origin: 50% 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 34px;
+}
+.book::before {
+    content: '';
+    position: absolute;
+    top: 5px; bottom: 5px; right: 5px;
+    width: 22px;
+    background: repeating-linear-gradient(to bottom, #fbf3dc 0 4px, #e9dcb8 4px 5px);
+    border: 3px solid #201000;
+    border-right: 0;
+    border-radius: 4px 0 0 4px;
+}
+.book::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 14px;
+    width: 8px;
+    background: var(--band);
+}
+.book-label {
+    font-family: "PT Sans", sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: .5px;
+    color: var(--ink);
+    line-height: 1;
+}
+.book-python  { --w: 300px; --h: 58px; --x: -6px;  --r: -1deg;   --cover: #3776ab; --band: #ffd43b; }
+.book-verilog { --w: 270px; --h: 56px; --x: 14px;  --r: 1.5deg;  --cover: #3b3b3b; --band: #8a8a8a; }
+.book-java    { --w: 285px; --h: 52px; --x: -14px; --r: -2deg;   --cover: #d9472b; --band: #f6e7d0; }
+.book-kotlin  { --w: 250px; --h: 54px; --x: 8px;   --r: 2deg;    --cover: #7f52ff; --band: #f88909; }
+.book-c       { --w: 215px; --h: 50px; --x: -4px;  --r: -1.5deg; --cover: #a8b9cc; --ink: #201000; --band: #283593; }
+
+.book-tower.is-armed .book { opacity: 0; }
+.book-tower.is-armed .book.is-dropped {
+    opacity: 1;
+    animation: book-drop .75s both;
+}
+@keyframes book-drop {
+    0%   { opacity: 0; transform: translate(var(--x), -460px) rotate(calc(var(--r) - 10deg)); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+    8%   { opacity: 1; }
+    62%  { transform: translate(var(--x), 0) rotate(var(--r)) scale(1, 1); animation-timing-function: ease-out; }
+    72%  { transform: translate(var(--x), 0) rotate(var(--r)) scale(1.04, .86); animation-timing-function: ease-out; }
+    86%  { transform: translate(var(--x), -7px) rotate(var(--r)) scale(.99, 1.03); animation-timing-function: ease-in; }
+    100% { opacity: 1; transform: translate(var(--x), 0) rotate(var(--r)) scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .book-tower.is-armed .book { opacity: 1; animation: none; }
+}
+@media (max-width: 767px) {
+    .book-tower { height: 300px; margin-top: 1rem; transform: scale(.85); transform-origin: 50% 100%; }
+}
