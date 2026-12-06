@@ -12,7 +12,10 @@ background: '/img/bg-index.jpg'
     <div class="col-md-6">
       <h1 class="font-weight-bold mb-4 serif-font">kau-newbie's Blog</h1>
       <p class="lead mb-4">공부한 것들, 그리고 설계한 것들 review.</p>
-      <a href="{{site.baseurl}}/about" class="btn btn-dark text-white px-5 btn-lg">About me</a>
+      <div class="hero-actions">
+        <a href="{{site.baseurl}}/about" class="btn btn-dark text-white btn-lg hero-btn">About me</a>
+        <a href="{{site.baseurl}}/categories/" class="btn btn-lg hero-btn hero-btn-outline">카테고리 보기</a>
+      </div>
     </div>
     <div class="col-md-6 text-right pl-0 pl-lg-4">
       <!-- 책 탑: 처음엔 Python이 떨어지고, 스크롤을 내리면 나머지가 차례로 쌓인다. 새로고침 전까지 다시 실행되지 않는다. -->
@@ -46,6 +49,10 @@ background: '/img/bg-index.jpg'
 ================================================== -->
 <section class="row">
   <div class="col-sm-9">
+    <div class="section-heading">
+      <h2 class="serif-font">최근 글</h2>
+      <span class="section-count">전체 {{ site.posts.size }}개</span>
+    </div>
     <div class="row">
       {% for post in paginator.posts %}
       {% unless post.featured == true %}

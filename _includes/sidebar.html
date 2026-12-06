@@ -1,7 +1,7 @@
 <div class="sidebar sticky-top">
     <div class="sidebar-section">
-        <h5 class="mb-3"><span>Category</span></h5>
-        
+        <h5 class="sidebar-title serif-font">Category</h5>
+
         <ul class="category-list">
             {% assign sorted_categories = site.categories | sort %}
             {% for category in sorted_categories %}
@@ -14,7 +14,7 @@
     </div>
     
     <div class="sidebar-section">
-        <h5><span>Your Ad Here</span></h5>
+        <h5 class="sidebar-title serif-font">Your Ad Here</h5>
         <img src="{{site.baseurl}}/assets/images/공통/사이트/ad.png">
     </div>
 </div>
